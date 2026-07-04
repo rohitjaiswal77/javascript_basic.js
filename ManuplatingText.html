@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>chai</title>
+</head>
+
+<body style="background-color: black; color: aqua;">
+
+    <ul class="language">
+        <li>javascript</li>
+    </ul>
+
+</body>
+
+<script>
+
+    function addLanguage(langName) {
+        const li = document.createElement('li');
+        li.innerHTML = `${langName}`
+        document.querySelector('.language')
+        appendChild(li)
+    }
+    addLanguage("C++")
+    addLanguage("R")
+
+
+    /// another efficent method
+    function addLanguage(langName) {
+        const li = document.createElement('li');
+        li.appendChild(document.createTextNode(langName));
+
+        document.querySelector('.language').appendChild(li);
+    }
+
+    addLanguage("python");
+    addLanguage("typescript");
+
+    //how do remove
+    const lastlang = document.querySelector('li:last-child')
+    lastlang.remove()
+
+
+    //3rd postion
+    const thirdlang = document.querySelector('li:nth-child(3)');
+    thirdlang.outerHTML = "<li>Hitman</li>";
+
+
+
+</script>
+
+</html>
