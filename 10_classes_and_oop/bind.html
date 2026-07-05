@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React</title>
+</head>
+
+<body>
+    <button>Button Clicked</button>
+</body>
+<script>
+    class React {
+        constructor() {
+            this.library = "React"
+            this.server = "https://localhost:300"
+
+            //requirement
+            document
+                .querySelector('button')
+                .addEventListener('click', this.handleClick.bind(this)) //there bind nethod used for binding the this keyword to the class instance
+
+        }
+        handleClick() {
+            console.log("button clicked");
+            console.log(this.server);
+        }
+    }
+
+    const app = new React()
+</script>
+
+</html>
+
+
+/* Think of bind() like giving someone a permanent ID card.
+
+Suppose you tell your friend:
+
+"Deliver this message from Hitman."
+
+Without an ID card, people might think your friend is speaking for themselves.
+
+With an ID card (bind()), everyone knows:
+
+"This message always belongs to Hitman."
+
+Similarly, bind(this) tells JavaScript:
+
+"No matter who calls this function later, always treat this as the current object (the React instance)."*/
