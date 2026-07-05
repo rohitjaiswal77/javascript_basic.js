@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start and off by Button</title>
+</head>
+
+<body>
+    <h1 id="title">wait for some time</h1>
+    <button id="button">Start</button>
+    <button id="button2">Stop</button>
+    <button id="button3" style="background-color: red; color: white;">clear</button>
+</body>
+
+<script>
+    const ChangeText = function () { document.querySelector('#title').innerHTML = '<h1>welcome</h1>'; }
+    document.querySelector('#button').addEventListener('click', function () {
+        setTimeout(ChangeText, 5000); //there setTimeout used for time end and setTimeout(const,timeLimitSeconds)
+    })
+
+    const changeText2 = function () { document.querySelector('#title').innerHTML = '<h1>Time is up</h1>'; }
+    document.querySelector('#button2').addEventListener('click', function () {
+        setTimeout(changeText2, 5000); //there setTimeout used for time end and setTimeout(const,timeLimitSeconds)
+    })
+
+    //setInterval() used for time interval and setInterval(const,timeLimitSeconds)
+    const date = function (s) { console.log(s, Date.now()) }
+    const interval = setInterval(date, 1000, "Time is:") //this will show time in console after every 1 second
+    const clear = function () { clearInterval(interval) } //clearInterval() used for stop the time interval
+    document.querySelector('#button3').addEventListener('click', clear)
+
+</script>
+
+</html>

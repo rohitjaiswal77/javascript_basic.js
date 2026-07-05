@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Up and off by Button</title>
+</head>
+
+<body>
+
+    <h1 id="title">wait for some time</h1>
+    <button id="button">Stop</button>
+
+</body>
+
+<script>
+
+
+    const ChangeText = function () { document.querySelector('#title').innerHTML = '<h1>welcome</h1>'; }
+    const timeUp = setTimeout(ChangeText, 5000); //there setTimeout used for time end and setTimeout(const,timeLimitSeconds)
+    document.querySelector('#button').addEventListener('click', function () {
+        clearTimeout(timeUp); //clearTimeout used for stop the time limit
+        document.querySelector('#title').innerHTML = '<h1>Time is up</h1>';
+    })
+</script>
+
+</html>
